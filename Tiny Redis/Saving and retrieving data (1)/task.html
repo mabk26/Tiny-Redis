@@ -1,0 +1,12 @@
+<div class="step-text">
+<h5 id="description">Description</h5><p>The time has come to implement two main features of our in-memory database, without which it wouldn't even be a database at all! Let's configure Tiny Redis to be able to save and retrieve data.</p><h5 id="objectives">Objectives</h5><p>In this stage, you will implement <code class="language-shell">GET</code> and <code class="language-shell">SET</code> commands on the server. <code class="language-shell">SET</code> should save the data sent by the client in memory using a client-specified key, while <code class="language-shell">GET</code> will fetch the same data using a provided key.</p><p>The implementation details are up to you, but keep in mind the following restrictions:</p><ul><li><p>The keys must be unique, and if a new value is set with the same key, the previous value should be overwritten.</p></li><li><p>If a key does not exist, on <code class="language-shell">GET</code> the server should return <a href="https://redis.io/docs/latest/develop/reference/protocol-spec/#null-bulk-strings" rel="noopener noreferrer nofollow" target="_blank">null bulk string</a>.</p></li><li><p>For the sake of simplicity, we will only use string data types as both keys and values in our testing data.</p></li></ul><p>Commands will be formatted the same way they were formatted in the last stage. Please refer to the examples.</p><h5 id="examples">Examples</h5><p>The greater-than symbol followed by a space (<code class="language-shell">&gt; </code>) represents the user input. Note that it's not part of the input.</p><p>Comments above inputs and outputs shows commands stripped from special symbols for convenience.</p><p><strong>Example 1</strong></p><p>Client can retrieve a value by key they set previously.</p><pre><code class="language-shell"># SET champion Carlsen
+&gt; *3\r\n$3\r\nSET\r\n$8\r\nchampion\r\n$7\r\nCarlsen\r\n
++OK\r\n
+# GET champion
+&gt; *2\r\n$3\r\nGET\r\n$8\r\nchampion\r\n
+$7\r\nCarlsen\r\n
+&gt; *1\r\n$4\r\nEXIT\r\n</code></pre><p><strong>Example 2</strong></p><p>Client can't retrieve a value by a key that does not exist.</p><pre><code class="language-shell"># GET nepo-titles
+&gt; *2\r\n$3\r\nGET\r\n$15\r\nnepo-titles\r\n
+$-1\r\n
+&gt; *1\r\n$4\r\nEXIT\r\n</code></pre>
+</div>

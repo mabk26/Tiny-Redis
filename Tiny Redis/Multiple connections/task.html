@@ -1,0 +1,13 @@
+<div class="step-text">
+<h5 id="description">Description</h5><p>So far, our Tiny Redis has been handling only one client at a time, which works fine for testing but isn't very practical in the real world. Real applications need to serve multiple users simultaneously - imagine a web application where only one user could access the database at a time! We need to make our server capable of accepting and managing multiple client connections concurrently, allowing each client to send commands independently without blocking others.</p><h5 id="objectives">Objectives</h5><p>In this stage, you will implement concurrent connection handling that allows multiple clients to connect to your Redis server simultaneously. Each client should be able to send commands and receive responses independently, without waiting for other clients to finish their operations. You'll need to handle new client connections, manage active sessions, and properly clean up resources when clients disconnect.</p><p>For example, if Client A is executing a long-running operation, Client B should still be able to connect and execute quick <code class="language-shell">GET</code> or <code class="language-shell">SET</code> commands without any delays.</p><div class="alert alert-primary"><p><strong>Hint:</strong> the most straightforward way to solve this stage would be using <code class="language-shell">threading</code> module in Python. Hope you're already familiar with it!</p><p>If you're doing something wrong, you will most likely see connection errors in test results.</p></div><h5 id="examples">Examples</h5><p>The greater-than symbol followed by a space (<code class="language-shell">&gt; </code>) represents the user input. Note that it's not part of the input.</p><p>Comments above inputs and outputs shows commands stripped from special symbols for convenience.</p><p><strong>Example 1</strong></p><p>Two <code class="language-shell">GET</code> operations are executed by two connected clients simultaneously. <strong>Please remember to send </strong><code class="language-shell">+OK\r\n</code><strong> back on </strong><code class="language-shell">SET</code><strong>!</strong></p><pre><code class="language-shell"># Client 1
+# SET author Kleppmann
+&gt; *3\r\n$3\r\nSET\r\n$6\r\nauthor\r\n$9\r\nKleppmann\r\n
++OK\r\n
+# The following operations are executed simultaneously
+# Client 1: GET author
+&gt; *2\r\n$3\r\nGET\r\n$6\r\nauthor\r\n
+$9\r\nKleppmann\r\n
+# Client 2: GET author
+&gt; *2\r\n$3\r\nGET\r\n$6\r\nauthor\r\n
+$9\r\nKleppmann\r\n</code></pre>
+</div>

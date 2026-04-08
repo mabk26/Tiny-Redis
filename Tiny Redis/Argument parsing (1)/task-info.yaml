@@ -1,0 +1,18 @@
+type: edu
+custom_name: Argument parsing
+files:
+  - name: main.py
+    visible: true
+    learner_created: false
+  - name: test/__init__.py
+    visible: true
+    learner_created: false
+  - name: test/tests.py
+    visible: true
+    learner_created: false
+  - name: tests.py
+    visible: true
+    learner_created: false
+feedback_link: https://hyperskill.org/projects/549/stages/3159/implement#comment
+status: Unchecked
+record: -1

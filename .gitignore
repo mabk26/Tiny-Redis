@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+VirtualEnvironment/
+
+# PyCharm / IntelliJ local state
+.idea/workspace.xml
+.idea/.author_contents_storage_db
+.idea/.author_contents_storage_db-shm
+.idea/.author_contents_storage_db-wal
+.idea/frameworkLessonHistory/
+.idea/shelf/
+.idea/queries/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/httpRequests/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
